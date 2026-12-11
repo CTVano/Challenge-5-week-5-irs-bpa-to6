@@ -1,0 +1,25 @@
+{
+  "model": "course.learner_ctv.case_selection_model",
+  "model_description": "The model used is course.learner_ctv.case_selection_model which gives a score for each tax return of a relative risk indicator to be used for training review.",
+  "aliases": {
+    "champion": "1"
+  },
+  "versions": [
+    {
+      "version": "1",
+      "run_id": "de7f32b95dbc4ef6a426f1217f5cc37d",
+      "description": "Champion currently points to Version 1 which is logistic regression model trained on course.returns.model_train with 12 features: filing_status, wages_amt, taxable_interest_amt, other_income_amt, total_income, agi_amt, deduction_amt, deduction_missing, total_tax_amt, withholding_amt, tax_to_agi, deduction_to_agi.  Version 2 not in use and was trained without other_income_amt."
+    },
+    {
+      "version": "2",
+      "run_id": "4fcb060b5ef94a78a154f617d88f39e6",
+      "description": "Version 2 is not in use. It missed 5 returns with an empty deduction line that version 1 selected. champion is back on version 1."
+    },
+    {
+      "version": "3",
+      "run_id": "d64080234b4b4846b9ad59ea59320c8a",
+      "description": "Version is no longer in use and was rolled back to version 1. This version missed: CS-2026-0412, CS-2026-0419, CS-2026-0423, CS-2026-0431, CS-2026-0436 and CS-2026-0440.  Each of the 6 reports other income (line 8) above $15,000. Of the 8 the candidate did select, only one does.  The candidate was trained without the other income field"
+    }
+  ],
+  "read_at": "2026-12-11T15:10:31+00:00"
+}
